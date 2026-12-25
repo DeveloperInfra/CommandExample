@@ -9,10 +9,8 @@
     <!-- Stay on 7.x: FluentAssertions 8 and later needs a paid license for commercial use. -->
     <PackageReference Include="FluentAssertions" Version="[7.2.2,8.0.0)" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="$(MicrosoftPackageVersion)" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="NSubstitute" Version="6.2.0" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
-    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 
   <ItemGroup>
