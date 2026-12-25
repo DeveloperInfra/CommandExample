@@ -77,6 +77,12 @@ endpoint in `TodoEndpoints.cs`. The handler is registered for you.
 
 The original 2015 version, for .NET Framework 4.5.1, is tagged `v1-2015`.
 
+Three branches hold unfinished experiments from the same week. They are kept for history only, and the current code
+replaces them:
+
+- `IoC` tried out dependency injection and logging, using Simple Injector and Serilog.
+- `mediator` and `func-ver` were early attempts at the dispatcher, before it had dependency injection to find handlers.
+
 ## License
 
 [MIT](LICENSE)

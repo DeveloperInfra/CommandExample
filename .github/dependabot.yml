@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  - package-ecosystem: nuget
+    directories:
+      - /src/*
+      - /tests/*
+    schedule:
+      interval: monthly
+    groups:
+      # One pull request for all the small updates. Major versions get their own.
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # Version 8 and later needs a paid license for commercial use.
+      - dependency-name: FluentAssertions
+        update-types: ["version-update:semver-major"]
+      # These follow the .NET version, so upgrade them together with TargetFramework.
+      - dependency-name: Microsoft.AspNetCore.*
+        update-types: ["version-update:semver-major"]
+      - dependency-name: Microsoft.Extensions.*
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
