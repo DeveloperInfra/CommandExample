@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using CommandExample.Domain.Todos;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace CommandExample.Tests;
@@ -78,5 +79,8 @@ public sealed class TodoApiTests : IDisposable
 
         created.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         updated.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+
+        var problem = await created.Content.ReadFromJsonAsync<HttpValidationProblemDetails>(Token);
+        problem!.Errors.Should().ContainKey("title").WhoseValue.Should().Equal("A title is required.");
     }
 }

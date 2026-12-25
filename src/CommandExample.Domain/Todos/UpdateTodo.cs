@@ -7,8 +7,11 @@ namespace CommandExample.Domain.Todos;
 /// <param name="Id">The item's ID.</param>
 /// <param name="Title">What needs doing.</param>
 /// <param name="IsDone">Whether it has been done.</param>
-public sealed record UpdateTodo(int Id, string Title, bool IsDone) : IRequest<Unit>
+public sealed record UpdateTodo(int Id, string Title, bool IsDone) : IRequest<Unit>, IValidatable
 {
+    /// <inheritdoc />
+    public IEnumerable<ValidationError> Validate() => TodoTitle.Validate(Title);
+
     /// <summary>Saves the new values to the repository.</summary>
     /// <param name="repository">Where items are stored.</param>
     internal sealed class Handler(ITodoRepository repository) : IRequestHandler<UpdateTodo, Unit>

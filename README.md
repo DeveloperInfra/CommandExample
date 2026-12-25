@@ -4,7 +4,7 @@ A small to-do API that shows the command pattern in modern C#. Each operation is
 matching handler. Endpoints send requests through a dispatcher and never refer to a handler directly.
 
 ```text
-endpoint -> ICommander.Send(request) -> LoggingBehavior -> handler -> ITodoRepository
+endpoint -> ICommander.Send(request) -> LoggingBehavior -> ValidationBehavior -> handler -> ITodoRepository
 ```
 
 A request and its handler live together in one file:
@@ -66,7 +66,9 @@ stops. In development, the OpenAPI document is at `/openapi/v1.json`.
 - **`Commander`** finds the handler for a request using dependency injection. `AddCommander` registers handlers at
   startup, and throws if a request doesn't have exactly one.
 - **Behaviors** implement `IPipelineBehavior<TRequest, TResponse>` and wrap every request. `LoggingBehavior` logs
-  the outcome and duration of each one.
+  the outcome and duration of each one. `ValidationBehavior` stops invalid requests before they reach a handler.
+- **Validation rules** live on the request, which implements `IValidatable`. They apply to every caller, not just
+  the HTTP endpoints.
 
 To add an operation, create a request with a nested handler in `src/CommandExample.Domain/Todos`, then map an
 endpoint in `TodoEndpoints.cs`. The handler is registered for you.
